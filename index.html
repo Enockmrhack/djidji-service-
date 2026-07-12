@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Djidji_service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1A2B4A;
+      --gold: #E8A020;
+      --gold-dark: #C98A10;
+      --bg: #FAFAFA;
+      --bg-alt: #F0F2F5;
+      --text: #2D2D2D;
+      --text-light: #6B7280;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(26,43,74,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26, 43, 74, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 40px; height: 64px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800; font-size: 1.2em;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none; font-size: 0.9em; font-weight: 500;
+      transition: color 0.2s;
+      position: relative; padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    #accueil {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blue) 0%, #243B6E 60%, #2E4A8A 100%);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; padding: 100px 20px 60px;
+      position: relative; overflow: hidden;
+    }
+    #accueil::before {
+      content: '';
+      position: absolute; top: -50%; left: -30%;
+      width: 80%; height: 150%;
+      background: radial-gradient(ellipse, rgba(232,160,32,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #accueil::after {
+      content: '';
+      position: absolute; bottom: -20%; right: -20%;
+      width: 60%; height: 120%;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(232,160,32,0.15);
+      border: 1px solid rgba(232,160,32,0.4);
+      color: var(--gold);
+      font-size: 0.8em; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; padding: 6px 16px; border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    #accueil h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2em, 5vw, 3.6em);
+      font-weight: 800; color: var(--white);
+      line-height: 1.15; margin-bottom: 20px;
+      position: relative; z-index: 1;
+    }
+    #accueil h1 span { color: var(--gold); }
+    #accueil p {
+      font-size: 1.1em; color: rgba(255,255,255,0.7);
+      max-width: 540px; line-height: 1.7;
+      margin-bottom: 40px; position: relative; z-index: 1;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
+    .btn-primary {
+      background: var(--gold); color: var(--blue);
+      padding: 14px 32px; border-radius: var(--radius);
+      font-weight: 700; text-decoration: none; font-size: 0.95em;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.3); color: var(--white);
+      padding: 14px 32px; border-radius: var(--radius);
+      font-weight: 600; text-decoration: none; font-size: 0.95em;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 64px;
+      position: relative; z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2em; font-weight: 800; color: var(--gold);
+    }
+    .stat-label { font-size: 0.8em; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    /* SECTIONS */
+    section { padding: 80px 20px; }
+    .section-label {
+      display: inline-block;
+      color: var(--gold); font-size: 0.75em; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.6em, 3vw, 2.2em);
+      font-weight: 700; color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 1em; color: var(--text-light);
+      max-width: 500px; margin: 0 auto 48px; line-height: 1.7;
+    }
+    .section-head { text-align: center; }
+
+    /* SERVICES */
+    #services { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px; max-width: 1000px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border-left: 4px solid var(--gold);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(232,160,32,0.06), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(26,43,74,0.14); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(232,160,32,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 1.4em;
+    }
+    .service-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 1.1em;
+      color: var(--blue); margin-bottom: 10px;
+    }
+    .service-card p { color: var(--text-light); font-size: 0.9em; line-height: 1.65; }
+
+    /* GALERIE */
+    #galerie { background: var(--bg-alt); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; max-width: 1000px; margin: 0 auto;
+    }
+    .gallery-item {
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--blue); aspect-ratio: 4/3;
+      position: relative; box-shadow: var(--shadow);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4); gap: 8px;
+    }
+    .gallery-placeholder .icon { font-size: 2em; }
+    .gallery-placeholder span { font-size: 0.8em; }
+
+    /* TEMOIGNAGES */
+    #temoignages { background: var(--white); }
+    .temoignages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; max-width: 1000px; margin: 0 auto;
+    }
+    .temoignage-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .stars { color: var(--gold); font-size: 0.9em; margin-bottom: 14px; }
+    .temoignage-card p {
+      color: var(--text); font-style: italic;
+      line-height: 1.7; margin-bottom: 20px; font-size: 0.95em;
+    }
+    .author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #2E4A8A);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.9em;
+    }
+    .author-name { font-weight: 600; font-size: 0.9em; color: var(--blue); }
+    .author-title { font-size: 0.78em; color: var(--text-light); }
+
+    /* CONTACT */
+    #contact { background: var(--bg-alt); }
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; max-width: 900px; margin: 0 auto;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 1.3em;
+      color: var(--blue); margin-bottom: 16px;
+    }
+    .contact-info p { color: var(--text-light); line-height: 1.7; margin-bottom: 28px; font-size: 0.95em; }
+    .contact-detail {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--blue); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9em; flex-shrink: 0;
+    }
+    .contact-detail span { font-size: 0.9em; color: var(--text); }
+
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px; box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.82em; font-weight: 600;
+      color: var(--blue); margin-bottom: 6px; letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid #E5E7EB; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 0.9em;
+      color: var(--text); background: var(--bg);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      width: 100%; background: var(--blue); color: var(--white);
+      border: none; padding: 14px; border-radius: 8px;
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      font-size: 0.95em; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-submit:hover { background: #243B6E; transform: translateY(-1px); }
+
+    .form-success {
+      display: none; text-align: center; padding: 20px;
+      color: #16a34a; font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--blue); color: rgba(255,255,255,0.7);
+      text-align: center; padding: 40px 20px;
+    }
+    .footer-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3em; font-weight: 800; color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--gold); }
+    footer p { font-size: 0.88em; margin: 4px 0; }
+    .footer-divider {
+      width: 40px; height: 2px; background: var(--gold);
+      margin: 20px auto;
+    }
+    .footer-copy { font-size: 0.78em; color: rgba(255,255,255,0.4); margin-top: 16px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 0.82em; }
+      .hero-stats { gap: 28px; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .contact-info { order: 2; }
+      .contact-form { order: 1; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .hero-stats { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Djidji<span>_service</span></div>
+    <div class="nav-links">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#galerie">Réalisations</a>
+      <a href="#temoignages">Avis</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="accueil">
+    <div class="hero-tag">🚀 Développement Web & Mobile</div>
+    <h1>Des solutions digitales<br>qui font la <span>différence</span></h1>
+    <p>Nous concevons des applications web et mobiles modernes, performantes et adaptées à vos besoins — pour propulser votre activité en ligne.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Découvrir nos services</a>
+      <a href="#contact" class="btn-outline">Nous contacter</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Projets livrés</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Clients satisfaits</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Temps de réponse</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-head">
+      <div class="section-label">Ce que nous faisons</div>
+      <h2 class="section-title">Nos Services</h2>
+      <p class="section-sub">Des solutions complètes pour votre présence digitale, de la conception à la mise en ligne.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Développement Web</h3>
+        <p>Sites vitrine, e-commerce et applications web modernes, responsives et optimisés pour les moteurs de recherche.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Applications Mobiles</h3>
+        <p>Applications iOS et Android fluides et intuitives, adaptées à vos utilisateurs et à vos objectifs métier.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Maintenance & Support</h3>
+        <p>Suivi technique, mises à jour régulières et support réactif pour garantir la continuité de votre service.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>Intégration IA</h3>
+        <p>Chatbots intelligents, automatisation et outils basés sur l'intelligence artificielle pour moderniser vos process.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="section-head">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Nos Réalisations</h2>
+      <p class="section-sub">Quelques exemples de projets que nous avons réalisés pour nos clients.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="image1.jpg" alt="Projet 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder" style="display:none"><div class="icon">🏨</div><span>Site Hôtel</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="image2.jpg" alt="Projet 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder" style="display:none"><div class="icon">🛒</div><span>E-commerce</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="image3.jpg" alt="Projet 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder" style="display:none"><div class="icon">📱</div><span>App Mobile</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="image4.jpg" alt="Projet 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder" style="display:none"><div class="icon">🎓</div><span>Plateforme Éducation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMOIGNAGES -->
+  <section id="temoignages">
+    <div class="section-head">
+      <div class="section-label">Ce qu'ils disent</div>
+      <h2 class="section-title">Avis Clients</h2>
+      <p class="section-sub">La satisfaction de nos clients est notre meilleure récompense.</p>
+    </div>
+    <div class="temoignages-grid">
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>"Service impeccable et équipe très professionnelle. Mon site est exactement ce que je voulais, livré dans les délais."</p>
+        <div class="author">
+          <div class="author-avatar">MK</div>
+          <div>
+            <div class="author-name">Marie K.</div>
+            <div class="author-title">Gérante, Boutique Mode</div>
+          </div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>"Un site moderne qui a vraiment boosté ma visibilité. Le nombre de clients a augmenté depuis le lancement."</p>
+        <div class="author">
+          <div class="author-avatar">JP</div>
+          <div>
+            <div class="author-name">Jean P.</div>
+            <div class="author-title">Directeur, Restaurant</div>
+          </div>
+        </div>
+      </div>
+      <div class="temoignage-card">
+        <div class="stars">★★★★★</div>
+        <p>"Rapidité, sérieux et excellent rapport qualité-prix. Je recommande vivement Djidji_service à tous mes collègues."</p>
+        <div class="author">
+          <div class="author-avatar">AD</div>
+          <div>
+            <div class="author-name">Awa D.</div>
+            <div class="author-title">Responsable, Clinique</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-head">
+      <div class="section-label">Parlons-en</div>
+      <h2 class="section-title">Contactez-nous</h2>
+      <p class="section-sub">Un projet en tête ? Décrivez-le nous, nous vous répondons sous 24h.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>Restons en contact</h3>
+        <p>Nous sommes disponibles pour discuter de votre projet, répondre à vos questions et vous proposer la meilleure solution.</p>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <span>djidjienock25@gmail.com</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <span>07 68 23 62 54</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">💬</div>
+          <span>WhatsApp : 07 68 23 62 54</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <span>Abidjan, Côte d'Ivoire</span>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>NOM COMPLET</label>
+          <input type="text" id="nom" placeholder="Votre nom">
+        </div>
+        <div class="form-group">
+          <label>EMAIL</label>
+          <input type="email" id="email" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label>MESSAGE</label>
+          <textarea id="message" placeholder="Décrivez votre projet..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="envoyerMessage()">Envoyer le message</button>
+        <div class="form-success" id="successMsg">✅ Message envoyé ! Nous vous répondrons bientôt.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Djidji<span>_service</span></div>
+    <p>Votre partenaire digital de confiance à Abidjan</p>
+    <div class="footer-divider"></div>
+    <p>djidjienock25@gmail.com &nbsp;|&nbsp; 07 68 23 62 54</p>
+    <p class="footer-copy">&copy; 2026 Djidji_service — Tous droits réservés</p>
+  </footer>
+
+  <script>
+    function envoyerMessage() {
+      const nom = document.getElementById('nom').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!nom || !email || !message) {
+        alert('Veuillez remplir tous les champs.');
+        return;
+      }
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('nom').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('message').value = '';
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'none';
+      }, 4000);
+    }
+
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.boxShadow = window.scrollY > 20
+        ? '0 2px 24px rgba(0,0,0,0.25)'
+        : '0 2px 20px rgba(0,0,0,0.2)';
+    });
+  </script>
+</body>
+</html>
